@@ -52,8 +52,9 @@
     .work-feature p { max-width: 720px; margin: 14px 0 16px; color: #d5e2e9; font-size: 15px; line-height: 1.6; }
     .work-link { display: inline-flex; gap: 12px; align-items: center; color: #ffad7d; font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
     .work-mark { flex: 0 0 auto; display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid #677465; border-radius: 50%; color: #d4dfce; font: 600 25px var(--display); letter-spacing: -.06em; }
-    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    #utilities .projects { grid-template-columns: minmax(0, 520px); }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .projects.single { grid-template-columns: minmax(0, 520px); }
+    .links .closed { color: var(--muted); padding-bottom: 3px; }
     .project { overflow: hidden; background: linear-gradient(155deg, #172d42, #102235 78%); border: 1px solid #3c5b72; border-radius: 7px; box-shadow: 0 9px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.045); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }\n    .project:hover { transform: translateY(-3px); border-color: #63899e; box-shadow: 0 15px 32px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); }
     .project-image { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #1b3449; border-bottom: 1px solid var(--line); }
     .project-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
@@ -78,11 +79,12 @@
     footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); display: flex; justify-content: space-between; gap: 20px; }
     @media (max-width: 900px) {
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #utilities .projects { grid-template-columns: minmax(0, 1fr); }
+      .projects.single { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
       .wrap { width: min(100% - 32px, 540px); }
-      nav { gap: 12px; font-size: 10px; }
+      .topline { flex-wrap: wrap; gap: 6px 16px; }
+      nav { flex-wrap: wrap; gap: 4px 12px; font-size: 10px; }
       .wordmark { font-size: 11px; }
       .hero { grid-template-columns: 1fr; gap: 16px; padding: 22px 0 24px; }
       .hero-aside { max-width: 360px; }
@@ -107,9 +109,11 @@
       <a class="wordmark" href="#" style="text-decoration:none">Sheldon Warkentin</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
+        <a href="#games">Games</a>
+        <a href="#learning">Learning</a>
+        <a href="#entertainment">Entertainment</a>
+        <a href="#utilities">Tools</a>
         <a href="#music">Music</a>
-        <a href="#utilities">Utilities</a>
         <a href="https://github.com/swarkentin">GitHub ↗</a>
       </nav>
     </div>
@@ -145,11 +149,45 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="games">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">02 / Things in progress</div><h2>Selected projects</h2></div>
-          <p class="section-note">A few recent experiments that escaped the notebook and made it onto the internet.</p>
+          <div><div class="section-kicker">02 / Games</div><h2>Things to play</h2></div>
+          <p class="section-note">Browser games for solo play or a few friends.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <a class="project-image" href="https://heart-of-the-beast.onrender.com" aria-label="Open Heart of the Beast">
+              <img src="https://raw.githubusercontent.com/swarkentin/heart-of-the-beast/main/docs/images/readme-screenshot.png" alt="Heart of the Beast pixel-art dungeon game" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Co-op roguelike</span><span>Go / TypeScript</span></div>
+              <h3>Heart of the Beast</h3>
+              <p>A social-first dungeon crawler for solo adventurers or a small party. Explore strange places, make tactical choices, and see how deep the expedition goes.</p>
+              <div class="links"><a href="https://github.com/swarkentin/heart-of-the-beast">Source code ↗</a><a href="https://heart-of-the-beast.onrender.com">Play the game ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project-image" href="https://mind-of-the-beast.onrender.com" aria-label="Play Mind of the Beast">
+              <img src="images/mind-of-the-beast.jpg" alt="Mind of the Beast match: a wolf champion holding its lane on a 3D forest map, with a hand of cards and a lane minimap" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Team card battler</span><span>TypeScript / 3D</span></div>
+              <h3>Mind of the Beast</h3>
+              <p>A real-time team card battler on a MOBA-style lane map. You are your champion's mind: hold your lane with cards, buy new ones mid-match, and jump lanes to help a friend.</p>
+              <div class="links"><a href="https://mind-of-the-beast.onrender.com">Play the game ↗</a><span class="closed">Closed source</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Music learning</div><h2>Learn music by playing</h2></div>
+          <p class="section-note">Tools I built to get better at synths and jazz piano.</p>
         </div>
         <div class="projects">
           <article class="project">
@@ -165,6 +203,27 @@
           </article>
 
           <article class="project">
+            <a class="project-image" href="https://swarkentin.github.io/jazz-piano-studio/" aria-label="Open Jazz Piano Studio">
+              <img src="images/jazz-piano-studio.jpg" alt="Jazz Piano Studio showing a Dm7 voicing on an on-screen keyboard above the day's practice list" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Jazz piano practice</span><span>Web Audio</span></div>
+              <h3>Jazz Piano Studio</h3>
+              <p>A self-paced jazz piano curriculum: warm-ups, ii–V–I and other progressions, voicings, improv, and Real Book tunes with sheet music and play-alongs.</p>
+              <div class="links"><a href="https://github.com/swarkentin/jazz-piano-studio">Source code ↗</a><a href="https://swarkentin.github.io/jazz-piano-studio/">Open the app ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="entertainment">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Entertainment</div><h2>Music for a crowd</h2></div>
+        </div>
+        <div class="projects single">
+          <article class="project">
             <a class="project-image" href="https://room-blend.onrender.com" aria-label="Open Room Blend">
               <img src="https://raw.githubusercontent.com/swarkentin/room-blend/main/docs/images/host-console.png" alt="Room Blend host console showing the room and shared music queue" loading="lazy">
             </a>
@@ -175,18 +234,6 @@
               <div class="links"><a href="https://github.com/swarkentin/room-blend">Source code ↗</a><a href="https://room-blend.onrender.com">Open the app ↗</a></div>
             </div>
           </article>
-
-          <article class="project">
-            <a class="project-image" href="https://heart-of-the-beast.onrender.com" aria-label="Open Heart of the Beast">
-              <img src="https://raw.githubusercontent.com/swarkentin/heart-of-the-beast/main/docs/images/readme-screenshot.png" alt="Heart of the Beast pixel-art dungeon game" loading="lazy">
-            </a>
-            <div class="project-body">
-              <div class="project-meta"><span>Co-op roguelike</span><span>Go / TypeScript</span></div>
-              <h3>Heart of the Beast</h3>
-              <p>A social-first dungeon crawler for solo adventurers or a small party. Explore strange places, make tactical choices, and see how deep the expedition goes.</p>
-              <div class="links"><a href="https://github.com/swarkentin/heart-of-the-beast">Source code ↗</a><a href="https://heart-of-the-beast.onrender.com">Play the game ↗</a></div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -194,9 +241,9 @@
     <section id="utilities">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">03 / Utilities</div><h2>Small, useful tools</h2></div>
+          <div><div class="section-kicker">05 / Tools</div><h2>Small, useful tools</h2></div>
         </div>
-        <div class="projects">
+        <div class="projects single">
           <article class="project">
             <a class="project-image" href="https://github.com/swarkentin/rehome" aria-label="View Rehome project">
               <img src="https://raw.githubusercontent.com/swarkentin/rehome/main/screenshots/example.png" alt="Rehome Windows folder context menu and move workflow" loading="lazy">
@@ -216,7 +263,7 @@
     <section id="music">
       <div class="wrap music-band">
         <div>
-          <div class="section-kicker">04 / Music</div>
+          <div class="section-kicker">06 / Music</div>
           <h2>Making noise<br>on purpose.</h2>
           <p class="music-copy">I make electronic music under the Crocs & Socks / djcrocsnsocks names. Mostly synths, drum machines, and a healthy amount of knob turning. Here are a few places to listen.</p>
         </div>
