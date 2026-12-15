@@ -52,7 +52,7 @@
     .work-feature p { max-width: 720px; margin: 14px 0 16px; color: #d5e2e9; font-size: 15px; line-height: 1.6; }
     .work-link { display: inline-flex; gap: 12px; align-items: center; color: #ffad7d; font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
     .work-mark { flex: 0 0 auto; display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid #677465; border-radius: 50%; color: #d4dfce; font: 600 25px var(--display); letter-spacing: -.06em; }
-    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     #utilities .projects { grid-template-columns: minmax(0, 520px); }
     .project { overflow: hidden; background: linear-gradient(155deg, #172d42, #102235 78%); border: 1px solid #3c5b72; border-radius: 7px; box-shadow: 0 9px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.045); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }\n    .project:hover { transform: translateY(-3px); border-color: #63899e; box-shadow: 0 15px 32px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); }
     .project-image { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #1b3449; border-bottom: 1px solid var(--line); }
@@ -152,6 +152,18 @@
           <p class="section-note">A few recent experiments that escaped the notebook and made it onto the internet.</p>
         </div>
         <div class="projects">
+          <article class="project">
+            <a class="project-image" href="https://swarkentin.github.io/jazz-piano-studio/" aria-label="Open Jazz Piano Studio">
+              <img src="images/jazz-piano-studio.jpg" alt="Jazz Piano Studio showing a Dm7 voicing on an on-screen keyboard above the day's practice list" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Jazz piano practice</span><span>Web Audio</span></div>
+              <h3>Jazz Piano Studio</h3>
+              <p>A self-paced jazz piano curriculum: warm-ups, ii–V–I and other progressions, voicings, improv, and Real Book tunes with sheet music and play-alongs.</p>
+              <div class="links"><a href="https://github.com/swarkentin/jazz-piano-studio">Source code ↗</a><a href="https://swarkentin.github.io/jazz-piano-studio/">Open the app ↗</a></div>
+            </div>
+          </article>
+
           <article class="project">
             <a class="project-image" href="https://swarkentin.github.io/synth-patch-hero/" aria-label="Play Synth Patch Hero">
               <img src="https://raw.githubusercontent.com/swarkentin/synth-patch-hero/main/docs/screenshots/desktop.png" alt="Synth Patch Hero modular synthesizer puzzle board" loading="lazy">
